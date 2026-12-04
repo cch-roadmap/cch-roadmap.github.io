@@ -535,6 +535,10 @@ section[aria-labelledby="catalog-title"] { border-top: 1px solid var(--line); pa
     <svg class="xbg" width="1776" height="46" viewbox="0 0 1776 46" viewBox="0 0 1776 46" preserveAspectRatio="none" aria-hidden="true"><defs><lineargradient id="xg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8EFFD"></stop><stop offset="1" stop-color="#D3E0FB"></stop></lineargradient></defs><path d="M11 1 H1746 L1775 23.0 L1746 45 H11 A10 10 0 0 1 1 35 V11 A10 10 0 0 1 11 1 Z" fill="url(#xg)" stroke="#1250DC" stroke-width="1.5"></path></svg><span class="xk">Cross-cutting Workstream</span><span class="xt">Tích hợp Salesforce Health Cloud</span>
     </div>
   </section>
+  <section aria-labelledby="cch-agent-flow">
+    <h2 id="cch-agent-flow">Agent xử lý công việc trên CCH</h2>
+    <div class="box">Agent nhận yêu cầu, xem thông tin khách, gọi hoặc chuyển xử lý, rồi ghi Kết quả xử lý để theo dõi.</div>
+  </section>
   <section aria-labelledby="catalog-title">
     <h2 id="catalog-title" tabindex="-1">Danh mục tính năng</h2>
     <p class="muted">Trạng thái và ngày dự kiến từ Excel. Mốc lấy theo roadmap nền ở các mục có đối chiếu.</p>
@@ -1523,17 +1527,6 @@ function featureRow(f) {
     schedule,
     add(el('div', null, 'cols'), outcomeBox(f.outcome), benefitBox(f.benefit)));
 
-  const details = el('details');
-  add(details, el('summary', 'Xem chi tiết'),
-    f.note ? el('p', 'Ghi chú: ' + f.note) : null,
-    f.sourceStatus ? el('p', 'Trạng thái từ nguồn · ' + f.sourceStatus, 'muted') : null,
-    el('p', 'Nguồn: ' + (f.source || WAIT), 'muted'));
-  if (/^R?20$/i.test(String(f.id))) {
-    const list = el('ul');
-    (data.gomEvidence || []).forEach(e => list.append(el('li', e.sheet + ' · ' + e.cell + ': ' + e.text)));
-    add(details, el('strong', 'Bằng chứng Gom ticket'), list);
-  }
-  add(row, details);
   return row;
 }
 
